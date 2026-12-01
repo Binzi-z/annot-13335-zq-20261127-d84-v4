@@ -1,0 +1,7 @@
+{
+  "name": "error_ref_before_prefix",
+  "title": "负例：回引指向未确定前缀",
+  "description": "out_len=0 时 REF(0,4) 违反信任边界，两个引擎都必须抛 REF_PREFIX_VIOLATION。",
+  "expects": {},
+  "expect_error": "REF_PREFIX_VIOLATION"
+}

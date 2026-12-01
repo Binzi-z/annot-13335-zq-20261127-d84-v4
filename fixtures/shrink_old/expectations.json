@@ -1,0 +1,51 @@
+{
+  "name": "shrink_old",
+  "title": "旧尺寸缩短与尾部删除",
+  "description": "旧镜像 64B、新镜像 40B；[20,28) 为唯一实际变更；[40,64) 因尺寸调整被删除且与 AUTH-TAIL 相交。",
+  "expects": {
+    "status": "ok",
+    "old_size": 64,
+    "new_size": 40,
+    "block_count": 1,
+    "changed": [
+      [
+        20,
+        28
+      ]
+    ],
+    "inserted": [],
+    "deleted": [
+      {
+        "start": 40,
+        "end": 64,
+        "auth_ids": [
+          "AUTH-TAIL"
+        ]
+      }
+    ],
+    "unchanged_covered": [
+      {
+        "start": 0,
+        "end": 20,
+        "auth_id": "AUTH-ACTIVE",
+        "segment_indices": [
+          0
+        ]
+      },
+      {
+        "start": 28,
+        "end": 40,
+        "auth_id": "AUTH-ACTIVE",
+        "segment_indices": [
+          2
+        ]
+      }
+    ],
+    "auth_matches": {
+      "0": "AUTH-ACTIVE",
+      "1": "AUTH-ACTIVE",
+      "2": "AUTH-ACTIVE"
+    }
+  },
+  "expect_error": null
+}

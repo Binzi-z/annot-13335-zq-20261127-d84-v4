@@ -1,0 +1,20 @@
+{
+  "name": "ref_nonoverlap",
+  "title": "非重叠回引与二级回引",
+  "description": "两次 REF 均只读取当前已确定前缀；输出为 range(8) 重复三次。",
+  "expects": {
+    "status": "ok",
+    "changed": [
+      [
+        8,
+        24
+      ]
+    ],
+    "auth_matches": {
+      "0": "AUTH-REF2",
+      "1": "AUTH-REF2",
+      "2": "AUTH-REF2"
+    }
+  },
+  "expect_error": null
+}

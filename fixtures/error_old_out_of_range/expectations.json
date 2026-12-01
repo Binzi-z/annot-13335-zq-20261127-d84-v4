@@ -1,0 +1,7 @@
+{
+  "name": "error_old_out_of_range",
+  "title": "负例：OLD 引用越出冻结旧镜像",
+  "description": "OLD_COPY off=100,n=4 超出 16B 旧镜像，两个引擎都必须抛 OLD_RANGE。",
+  "expects": {},
+  "expect_error": "OLD_RANGE"
+}

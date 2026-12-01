@@ -1,0 +1,48 @@
+{
+  "name": "junction_same_bytes",
+  "title": "交界处被显式覆盖但相同的字节",
+  "description": "LITERAL 段 [16,32) 整体被显式写入，其中 [16,20) 与 [28,32) 在交界处碰巧与旧版相同，必须进入 unchanged_covered 而非 changed。",
+  "expects": {
+    "status": "ok",
+    "old_size": 48,
+    "new_size": 48,
+    "changed": [
+      [
+        20,
+        28
+      ]
+    ],
+    "unchanged_covered": [
+      {
+        "start": 0,
+        "end": 20,
+        "auth_id": "AUTH-ALL",
+        "segment_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "start": 28,
+        "end": 48,
+        "auth_id": "AUTH-ALL",
+        "segment_indices": [
+          1,
+          2
+        ]
+      }
+    ],
+    "auth_matches": {
+      "0": "AUTH-ALL",
+      "1": "AUTH-ALL",
+      "2": "AUTH-ALL"
+    },
+    "segment_comparison": {
+      "1": {
+        "changed_bytes": 8,
+        "equal_bytes": 8
+      }
+    }
+  },
+  "expect_error": null
+}

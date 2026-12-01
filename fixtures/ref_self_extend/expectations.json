@@ -1,0 +1,26 @@
+{
+  "name": "ref_self_extend",
+  "title": "长重叠回引用的跨块自行扩展",
+  "description": "种子 4B 后 REF(off=0,n=12) 按 Out[L+k]=W[k mod d] 扩展为 ABCD 重复，最终新镜像为 ABCD*4；流式引擎在 1/3/5/64 字节分块下必须与逐字节解释器完全一致。",
+  "expects": {
+    "status": "ok",
+    "changed": [
+      [
+        0,
+        16
+      ]
+    ],
+    "auth_matches": {
+      "0": "AUTH-REF",
+      "1": "AUTH-REF"
+    },
+    "ref_source": {
+      "segment_index": 1,
+      "ref_offset": 0,
+      "length": 12,
+      "distance": 4,
+      "self_extending": true
+    }
+  },
+  "expect_error": null
+}

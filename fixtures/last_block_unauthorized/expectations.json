@@ -1,0 +1,35 @@
+{
+  "name": "last_block_unauthorized",
+  "title": "最后一个块才发现的未授权写入",
+  "description": "前两个块的写入均有唯一授权；第 3 个（最后）块中的 [32,48) 写入不在清单内，流式审计必须读完全部块并报告。",
+  "expects": {
+    "status": "violations",
+    "block_count": 3,
+    "changed": [
+      [
+        32,
+        48
+      ]
+    ],
+    "gap_segments": [
+      2
+    ],
+    "gap_block_indices": [
+      2
+    ],
+    "gap_ranges": [
+      [
+        32,
+        48
+      ]
+    ],
+    "gap_verdict": "unauthorized",
+    "auth_matches": {
+      "0": "AUTH-B0",
+      "1": "AUTH-B1",
+      "2": null
+    },
+    "patch_fully_consumed": true
+  },
+  "expect_error": null
+}

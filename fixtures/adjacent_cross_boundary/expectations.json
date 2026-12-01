@@ -1,0 +1,39 @@
+{
+  "name": "adjacent_cross_boundary",
+  "title": "单段跨接两个端点相接授权（必须拒绝合并）",
+  "description": "一条 [0,32) 写入段同时跨 [0,16) 与 [16,32)；不存在唯一包含项，必须记为出处无法证明；相等字节仍按两个授权项分别报告为 covered-but-unchanged。",
+  "expects": {
+    "status": "violations",
+    "changed": [],
+    "gap_segments": [
+      0
+    ],
+    "gap_verdict": "unauthorized",
+    "gap_overlap_auth_ids": [
+      "AUTH-LEFT",
+      "AUTH-RIGHT"
+    ],
+    "auth_matches": {
+      "0": null
+    },
+    "unchanged_covered": [
+      {
+        "start": 0,
+        "end": 16,
+        "auth_id": "AUTH-LEFT",
+        "segment_indices": [
+          0
+        ]
+      },
+      {
+        "start": 16,
+        "end": 32,
+        "auth_id": "AUTH-RIGHT",
+        "segment_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  "expect_error": null
+}

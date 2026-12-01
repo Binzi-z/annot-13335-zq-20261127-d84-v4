@@ -1,0 +1,49 @@
+{
+  "name": "adjacent_auth_endpoint",
+  "title": "两个授权仅端点相接（正向匹配）",
+  "description": "两个半开授权项 [0,16) 与 [16,32) 仅端点相接；两段写入必须各自匹配到唯一授权项，证据中不得出现合并授权。",
+  "expects": {
+    "status": "ok",
+    "changed": [
+      [
+        4,
+        6
+      ]
+    ],
+    "unchanged_covered": [
+      {
+        "start": 0,
+        "end": 4,
+        "auth_id": "AUTH-LEFT",
+        "segment_indices": [
+          0
+        ]
+      },
+      {
+        "start": 6,
+        "end": 16,
+        "auth_id": "AUTH-LEFT",
+        "segment_indices": [
+          0
+        ]
+      },
+      {
+        "start": 16,
+        "end": 32,
+        "auth_id": "AUTH-RIGHT",
+        "segment_indices": [
+          1
+        ]
+      }
+    ],
+    "auth_matches": {
+      "0": "AUTH-LEFT",
+      "1": "AUTH-RIGHT"
+    },
+    "distinct_auth_evidence_ids": [
+      "AUTH-LEFT",
+      "AUTH-RIGHT"
+    ]
+  },
+  "expect_error": null
+}
